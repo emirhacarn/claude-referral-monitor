@@ -134,7 +134,11 @@
     "0d5c631b5403904ef972d3914deca457d081528a74510b730d3bba9af4657c88": "2026-11-27T15:31:57.709Z",
     "52960c5e421b90f812d50206f94fd81876cf5d53dfb076570eb92194d45c3da4": "2026-11-29T20:51:19.906Z",
     "29f74b464a5daf96b3a9f54eacdc4ff63541398a99447e2b6b60a9f74ccff421": "2026-12-03T19:56:56.653Z",
-    "6fbf95b3ec2e19cefe83c7ae657dbb2942ce1873bdfbe6fdf6ced25197f3765d": "2026-12-11T18:00:24.499Z"
+    "6fbf95b3ec2e19cefe83c7ae657dbb2942ce1873bdfbe6fdf6ced25197f3765d": "2026-12-11T18:00:24.499Z",
+    "af3f1aaba9848c8eab0f11067f4fce58cfa1b64daad5737c54ef23e8c4413700": "2026-12-14T23:24:28.519Z",
+    "92fdc9b5d33808bffd3d0c80247e63d98079717cc56f6301db44f84d833869df": "2026-12-14T23:24:28.519Z",
+    "3cb2af9aa8245a5aeed01c72232e16e30b65cc0a2437a0410948d0eb58619fb1": "2026-12-14T23:24:28.519Z",
+    "399b3035e8dae0d93cf75e055a04b73913a81e4676c8b772099af63294a6d5a1": "2026-12-14T23:24:28.519Z"
   },
   "lastCheckDay": "2026-12-14",
   "sources": {
@@ -152,20 +156,20 @@
     ]
   },
   "sourceBackoff": {
-    "Linux.do": "2026-12-14T11:36:33.102Z",
+    "Linux.do": "2026-12-15T05:24:18.572Z",
     "Reddit posts": "2026-12-13T02:00:57.577Z",
-    "Reddit comments": "2026-12-14T06:06:33.102Z",
-    "Reddit public keyword search": "2026-12-14T06:06:33.102Z"
+    "Reddit comments": "2026-12-14T23:54:18.572Z",
+    "Reddit public keyword search": "2026-12-14T23:54:18.572Z"
   },
   "searchCredits": {
     "day": "2026-12-14",
-    "spent": 1,
-    "freeRemaining": 4984,
+    "spent": 7,
+    "freeRemaining": 4978,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 276
   },
   "xSearch": {
-    "completedAt": "2026-12-14T05:36:33.102Z"
+    "completedAt": "2026-12-14T23:24:18.572Z"
   },
-  "lastScanAt": "2026-12-14T05:36:33.102Z"
+  "lastScanAt": "2026-12-14T23:24:18.572Z"
 }
