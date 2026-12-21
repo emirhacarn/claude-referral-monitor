@@ -29,6 +29,24 @@ let nextXCheckpoint;
 let nextRedditCheckpoint;
 let publicSearchQuotaLow = false;
 const budgetedRequest = createBudgetedRequest(state, now);
+// Paid keyword searches run at most every 15 minutes so the free monthly credits last.
+const KEYWORD_SEARCH_GAP_MS = 14 * 60_000;
+function keywordSearchDue(name) {
+  state.keywordSearchAt ??= {};
+  const last = Date.parse(state.keywordSearchAt[name]);
+  if (Number.isFinite(last) && now - last < KEYWORD_SEARCH_GAP_MS) return false;
+  state.keywordSearchAt[name] = new Date(now).toISOString();
+  return true;
+}
+// Reddit blocks anonymous feed requests from cloud servers; a personal feed token is accepted.
+function redditFeed(url) {
+  const { REDDIT_FEED_TOKEN: feed, REDDIT_USERNAME: user } = process.env;
+  if (!feed || !user) return url;
+  const signed = new URL(url);
+  signed.searchParams.set('feed', feed);
+  signed.searchParams.set('user', user);
+  return signed.toString();
+}
 const userAgent = 'ClaudeReferralMonitor/1.0 (+https://github.com/mosesfawole/claude-referral-monitor)';
 
 async function fetchPublic(url) {
@@ -54,6 +72,7 @@ async function scanFeed(url) {
 }
 
 async function scanXKeywords() {
+  if (!keywordSearchDue('x')) return [];
   try {
     const result = await scanXSearch(process.env.WEIR_API_KEY, state.xSearch, now, budgetedRequest);
     nextXCheckpoint = result.checkpoint;
@@ -65,6 +84,7 @@ async function scanXKeywords() {
 }
 
 async function scanRedditKeywords() {
+  if (!keywordSearchDue('reddit')) return [];
   try {
     const result = await scanRedditSearch(process.env.WEIR_API_KEY, state.redditSearch, now, budgetedRequest);
     nextRedditCheckpoint = result.checkpoint;
@@ -131,8 +151,8 @@ const sources = [
   { name: 'Hacker News', scan: scanHackerNews },
   { name: 'X public keyword search', scan: scanXKeywords },
   { name: 'Reddit public keyword search', scan: scanRedditKeywords },
-  { name: 'Reddit posts', scan: () => scanFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus+Referrallinks/new/.rss?limit=100') },
-  { name: 'Reddit comments', scan: () => scanFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus/comments/.rss?limit=100') },
+  { name: 'Reddit posts', scan: () => scanFeed(redditFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus+Referrallinks/new/.rss?limit=100')) },
+  { name: 'Reddit comments', scan: () => scanFeed(redditFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus/comments/.rss?limit=100')) },
 ];
 
 const results = await Promise.allSettled(sources.map(scanSource));
@@ -206,5 +226,11 @@ try {
   console.log(`Scan complete: ${successful.length}/${sources.length} sources readable, ${freshCount} new links`);
 } finally {
   await saveState();
-  if (interactive && !dryRun) await publishSnapshot(state, delivered);
+  // The dashboard snapshot is refreshed every 30 minutes or on a find, to stay inside Vercel Blob's free quota.
+  const snapshotDue = !state.snapshotAt || now - Date.parse(state.snapshotAt) >= 28 * 60_000;
+  if (interactive && !dryRun && (delivered.length || snapshotDue)) {
+    await publishSnapshot(state, delivered);
+    state.snapshotAt = new Date(now).toISOString();
+    await saveState();
+  }
 }

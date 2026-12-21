@@ -85,9 +85,9 @@ export function renderScreen(screen, controls, snapshot, now = Date.now()) {
     return { text: `<b>🌱 Free-credit budget</b>\n\n${budget ? `Search credits used today <b>${budget.spent}</b>\nDaily limit <b>${budget.dailyLimit}</b>${Number.isInteger(budget.freeRemaining) ? `\nFree credits remaining <b>${budget.freeRemaining.toLocaleString('en-GB')}</b>` : ''}` : 'Budget details will appear after the next scan.'}\n\nThe daily limit adapts to your remaining free credits. Searches pause at the limit and resume when the budget resets.\n\nOpening this menu costs no search credits.`, reply_markup: menu };
   }
   if (screen === 'settings') return {
-    text: `<b>⚙️ Check interval</b>\n\nCurrently every <b>${controls.intervalMinutes} minutes</b>.\nChoose a pace that fits your free-credit budget.\n\n30 min · Find fresh links sooner\n60 min · Use fewer search credits\n2 hours · Lowest usage\n\nScheduled runs can be delayed by GitHub.`,
+    text: `<b>⚙️ Check interval</b>\n\nCurrently every <b>${controls.intervalMinutes} minutes</b>.\nPasses are usually claimed within minutes, so faster is better.\n\n5 min · Best chance (X is still searched every 15 min to save credits)\n15 min · Balanced\n30 min · Lowest usage`,
     reply_markup: { inline_keyboard: [
-      [30, 60, 120].map(value => ({ text: `${controls.intervalMinutes === value ? '✓ ' : ''}${value === 120 ? '2 hours' : `${value} min`}`, callback_data: `interval:${value}` })),
+      [5, 15, 30].map(value => ({ text: `${controls.intervalMinutes === value ? '✓ ' : ''}${value} min`, callback_data: `interval:${value}` })),
       [{ text: controls.paused ? '▶️ Resume monitoring' : '⏸ Pause monitoring', callback_data: controls.paused ? 'resume' : 'pause' }],
       [{ text: '‹ Menu', callback_data: 'menu' }],
     ] },
