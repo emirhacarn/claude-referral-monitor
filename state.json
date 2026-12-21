@@ -180,13 +180,17 @@
   },
   "searchCredits": {
     "day": "2026-12-21",
-    "spent": 26,
-    "freeRemaining": 4936,
+    "spent": 27,
+    "freeRemaining": 4935,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 451
   },
   "xSearch": {
-    "completedAt": "2026-12-21T21:00:34.435Z"
+    "completedAt": "2026-12-21T21:30:33.595Z"
   },
-  "lastScanAt": "2026-12-21T21:00:34.435Z"
+  "lastScanAt": "2026-12-21T21:30:33.595Z",
+  "keywordSearchAt": {
+    "x": "2026-12-21T21:30:33.595Z"
+  },
+  "snapshotAt": "2026-12-21T21:30:33.595Z"
 }
