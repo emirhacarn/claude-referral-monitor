@@ -16,7 +16,7 @@ Reddit public keyword search also uses Weir, across communities rather than a fi
 
 On HTTP 429 or 503 the monitor waits at least 30 minutes, respecting longer Retry-After headers. On HTTP 403 it waits at least six hours. Access to blocked Reddit sources through the approved Data API requires separate credentials and Reddit approval. At setup, Weir also reported that Reddit was refusing its requests. Failed provider calls are not charged, and scheduled retries resume when that source recovers.
 
-Only links with source publication dates within the last 20 minutes qualify. Crossed-out links, directory entries marked retired, and offers explicitly marked claimed or expired are excluded. Query strings are removed and sent codes are deduplicated persistently. Availability at redemption remains unverified.
+Only links with source publication dates within the last 35 minutes qualify, so consecutive 30-minute checks overlap. Crossed-out links, directory entries marked retired, and offers explicitly marked claimed or expired are excluded. Query strings are removed and sent codes are deduplicated persistently. Availability at redemption remains unverified.
 
 ## Operation
 
@@ -28,7 +28,7 @@ The bot's compact hierarchy and primary actions were inspired by [Saasbright](ht
 
 Open Actions → Claude referral monitor → Run workflow for an immediate scan. Enable the test-delivery input for a Telegram connectivity test. Disable the workflow from its Actions menu to stop monitoring.
 
-GitHub schedules can be delayed or skipped during high load, so the thirty-minute cadence is approximate. A small daily state commit keeps normal repository activity present. GitHub can disable public-repository schedules after 60 days without activity, so check Actions if alerts stop.
+GitHub schedules can be delayed or skipped during high load; in December 2026 they ran only 1–5 times a day. For a reliable cadence, an external timer (for example cron-job.org) calls the workflow's `workflow_dispatch` API every 30 minutes with a fine-grained token limited to this repository's Actions. The built-in schedule stays as a backup, and the monitor skips a run if the last scan was too recent. A small daily state commit keeps normal repository activity present. GitHub can disable public-repository schedules after 60 days without activity, so check Actions if alerts stop.
 
 ## Development
 

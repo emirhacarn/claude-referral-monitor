@@ -1,7 +1,8 @@
 import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
 
-export const MAX_PASS_AGE_MINUTES = 20;
+// Checks run every 30 minutes, so a 35-minute window leaves no gap between them.
+export const MAX_PASS_AGE_MINUTES = 35;
 export const MAX_PASS_AGE_MS = MAX_PASS_AGE_MINUTES * 60_000;
 
 export const codeHash = code => createHash('sha256').update(code).digest('hex');
