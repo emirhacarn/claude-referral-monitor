@@ -158,7 +158,8 @@
     "1b4cedf25e63902c605ad90c5e51fe23294b41c0501eff490eaf623a5bf890eb": "2026-12-22T08:05:35.250Z",
     "e76fe83ef744b90a44890db3bdec7e9bae86397840abb3a6e82210ffdc8274d5": "2026-12-22T08:35:29.776Z",
     "f0d3248927aab65aed924f3fa285d0bf39b7882100d2e1b3856b683643ae7a45": "2026-12-22T09:35:43.174Z",
-    "1b6dcdb90f7fdaafed4f6a8e59830882105c1d62a0483fcdf95b731bcd0b28ad": "2026-12-22T09:35:43.174Z"
+    "1b6dcdb90f7fdaafed4f6a8e59830882105c1d62a0483fcdf95b731bcd0b28ad": "2026-12-22T09:35:43.174Z",
+    "6b7e630f335a04cece17bfc2f4d43afed322927036b440f80efd48f16ee181e6": "2026-12-22T09:50:32.325Z"
   },
   "lastCheckDay": "2026-12-22",
   "sources": {
@@ -184,18 +185,18 @@
   },
   "searchCredits": {
     "day": "2026-12-22",
-    "spent": 21,
-    "freeRemaining": 4914,
+    "spent": 24,
+    "freeRemaining": 4911,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 493
   },
   "xSearch": {
-    "completedAt": "2026-12-22T09:35:24.475Z"
+    "completedAt": "2026-12-22T09:50:24.173Z"
   },
-  "lastScanAt": "2026-12-22T09:45:23.502Z",
+  "lastScanAt": "2026-12-22T09:50:24.173Z",
   "keywordSearchAt": {
-    "x": "2026-12-22T09:35:24.475Z",
+    "x": "2026-12-22T09:50:24.173Z",
     "reddit": "2026-12-22T09:20:31.745Z"
   },
-  "snapshotAt": "2026-12-22T09:35:24.475Z"
+  "snapshotAt": "2026-12-22T09:50:24.173Z"
 }
