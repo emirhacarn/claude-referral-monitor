@@ -2,6 +2,7 @@ import { readFile, writeFile, rename } from 'node:fs/promises';
 import { codeHash, extractPasses, isFresh, MAX_PASS_AGE_MS, parseDirectory, parseFeed } from './parsers.mjs';
 import { scanXSearch } from './x-search.mjs';
 import { scanRedditSearch } from './reddit-search.mjs';
+import { createRedditFeeds } from './reddit-feeds.mjs';
 import { createBudgetedRequest } from './credit-budget.mjs';
 import { defaultControls, readControls, publishSnapshot } from './bot-storage.mjs';
 import { sendTelegram } from './telegram.mjs';
@@ -70,6 +71,8 @@ async function scanFeed(url) {
   const response = await fetchPublic(url);
   return parseFeed(response.body, now);
 }
+
+const scanCommunities = createRedditFeeds({ scanFeed });
 
 async function scanXKeywords() {
   if (!keywordSearchDue('x')) return [];
@@ -151,8 +154,8 @@ const sources = [
   { name: 'Hacker News', scan: scanHackerNews },
   { name: 'X public keyword search', scan: scanXKeywords },
   { name: 'Reddit public keyword search', scan: scanRedditKeywords },
-  { name: 'Reddit posts', scan: () => scanFeed(redditFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus+Referrallinks/new/.rss?limit=100')) },
-  { name: 'Reddit comments', scan: () => scanFeed(redditFeed('https://www.reddit.com/r/ClaudeAI+ClaudeCode+claude+Claudeopus/comments/.rss?limit=100')) },
+  { name: 'Reddit posts', scan: () => scanCommunities(['ClaudeAI', 'ClaudeCode', 'claude', 'Claudeopus', 'Referrallinks'], name => redditFeed(`https://www.reddit.com/r/${name}/new/.rss?limit=100`)) },
+  { name: 'Reddit comments', scan: () => scanCommunities(['ClaudeAI', 'ClaudeCode', 'claude', 'Claudeopus'], name => redditFeed(`https://www.reddit.com/r/${name}/comments/.rss?limit=100`)) },
 ];
 
 const results = await Promise.allSettled(sources.map(scanSource));

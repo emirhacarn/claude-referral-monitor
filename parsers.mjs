@@ -2,7 +2,7 @@ import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
 
 // Passes are usually claimed within minutes, so older links are not worth an alert.
-export const MAX_PASS_AGE_MINUTES = 10;
+export const MAX_PASS_AGE_MINUTES = 20;
 export const MAX_PASS_AGE_MS = MAX_PASS_AGE_MINUTES * 60_000;
 
 export const codeHash = code => createHash('sha256').update(code).digest('hex');
