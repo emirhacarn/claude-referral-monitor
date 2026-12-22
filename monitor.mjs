@@ -108,7 +108,7 @@ async function scanSource(source) {
     delete state.sourceBackoff[source.name];
     return passes;
   } catch (error) {
-    if ([429, 403, 503].includes(error.status)) {
+    if ([429, 403, 404, 503].includes(error.status)) {
       const defaultDelay = error.status === 403 ? 6 * 3_600_000 : 30 * 60_000;
       const retryTime = Math.max(error.retryAt || 0, now + defaultDelay);
       state.sourceBackoff[source.name] = new Date(retryTime).toISOString();
