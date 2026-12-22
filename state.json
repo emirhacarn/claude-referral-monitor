@@ -167,12 +167,12 @@
   "sources": {
     "available": [
       "NodeLoc",
-      "Hacker News"
+      "Hacker News",
+      "X public keyword search"
     ],
     "unavailable": [
       "Guest pass directory",
       "Linux.do",
-      "X public keyword search",
       "Reddit public keyword search",
       "Reddit posts",
       "Reddit comments"
@@ -180,26 +180,25 @@
   },
   "sourceBackoff": {
     "Linux.do": "2026-12-22T20:35:26.851Z",
-    "Reddit posts": "2026-12-22T16:50:26.685Z",
-    "Reddit comments": "2026-12-22T16:50:26.685Z",
-    "Reddit public keyword search": "2026-12-22T16:50:26.685Z",
-    "Guest pass directory": "2026-12-22T16:50:26.685Z",
-    "X public keyword search": "2026-12-22T16:50:26.685Z"
+    "Reddit posts": "2026-12-22T17:20:27.874Z",
+    "Reddit comments": "2026-12-22T17:20:27.874Z",
+    "Reddit public keyword search": "2026-12-22T17:20:27.874Z",
+    "Guest pass directory": "2026-12-22T17:20:27.874Z"
   },
   "searchCredits": {
     "day": "2026-12-22",
-    "spent": 28,
-    "freeRemaining": 4907,
+    "spent": 31,
+    "freeRemaining": 4904,
     "resetsAt": "2027-01-01T00:00:00.000Z",
     "dailyLimit": 493
   },
   "xSearch": {
-    "completedAt": "2026-12-22T10:05:21.799Z"
+    "completedAt": "2026-12-22T16:50:27.874Z"
   },
-  "lastScanAt": "2026-12-22T16:45:24.653Z",
+  "lastScanAt": "2026-12-22T16:50:27.874Z",
   "keywordSearchAt": {
-    "x": "2026-12-22T16:20:26.685Z",
-    "reddit": "2026-12-22T16:20:26.685Z"
+    "x": "2026-12-22T16:50:27.874Z",
+    "reddit": "2026-12-22T16:50:27.874Z"
   },
   "snapshotAt": "2026-12-22T16:35:26.995Z"
 }
