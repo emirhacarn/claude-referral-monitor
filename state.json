@@ -176,8 +176,8 @@
     "Linux.do": "2026-12-22T08:30:32.905Z",
     "Reddit posts": "2026-12-22T08:25:22.739Z",
     "Reddit comments": "2026-12-22T08:25:22.739Z",
-    "Reddit public keyword search": "2026-12-22T08:15:30.758Z",
-    "Guest pass directory": "2026-12-22T08:15:30.758Z"
+    "Reddit public keyword search": "2026-12-22T08:45:48.061Z",
+    "Guest pass directory": "2026-12-22T08:45:48.061Z"
   },
   "searchCredits": {
     "day": "2026-12-22",
@@ -189,10 +189,10 @@
   "xSearch": {
     "completedAt": "2026-12-22T08:05:23.793Z"
   },
-  "lastScanAt": "2026-12-22T08:10:42.682Z",
+  "lastScanAt": "2026-12-22T08:15:48.061Z",
   "keywordSearchAt": {
     "x": "2026-12-22T08:05:23.793Z",
-    "reddit": "2026-12-22T07:45:30.758Z"
+    "reddit": "2026-12-22T08:15:48.061Z"
   },
   "snapshotAt": "2026-12-22T08:05:23.793Z"
 }
