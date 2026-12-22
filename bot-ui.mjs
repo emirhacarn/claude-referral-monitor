@@ -1,5 +1,8 @@
 import { isFresh, MAX_PASS_AGE_MINUTES } from './parsers.mjs';
 
+// The only check intervals offered by the menu and accepted by the handler.
+export const INTERVALS = [5, 15, 30];
+
 export const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 export const commands = [
@@ -87,7 +90,7 @@ export function renderScreen(screen, controls, snapshot, now = Date.now()) {
   if (screen === 'settings') return {
     text: `<b>⚙️ Check interval</b>\n\nCurrently every <b>${controls.intervalMinutes} minutes</b>.\nPasses are usually claimed within minutes, so faster is better.\n\n5 min · Best chance (X is still searched every 15 min to save credits)\n15 min · Balanced\n30 min · Lowest usage`,
     reply_markup: { inline_keyboard: [
-      [5, 15, 30].map(value => ({ text: `${controls.intervalMinutes === value ? '✓ ' : ''}${value} min`, callback_data: `interval:${value}` })),
+      INTERVALS.map(value => ({ text: `${controls.intervalMinutes === value ? '✓ ' : ''}${value} min`, callback_data: `interval:${value}` })),
       [{ text: controls.paused ? '▶️ Resume monitoring' : '⏸ Pause monitoring', callback_data: controls.paused ? 'resume' : 'pause' }],
       [{ text: '‹ Menu', callback_data: 'menu' }],
     ] },

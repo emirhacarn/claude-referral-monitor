@@ -41,12 +41,23 @@ test('pause and resume persist immediately and duplicate updates are ignored', a
   assert.equal(app.controls().paused, false);
 });
 
-test('inline settings controls acknowledge taps and change the saved interval', async () => {
+test('every interval button shown in settings changes the saved interval', async () => {
+  const buttons = renderScreen('settings', defaultControls, {}).reply_markup.inline_keyboard[0];
+  assert.deepEqual(buttons.map(button => button.callback_data), ['interval:5', 'interval:15', 'interval:30']);
+  for (const { callback_data: data } of buttons) {
+    const app = fixture();
+    app.controls().intervalMinutes = 60;
+    await handleUpdate({ update_id: 1, callback_query: { id: 'query', from: { id: 123 }, message: { chat: { id: 123 }, message_id: 99 }, data } }, app.services);
+    assert.equal(app.controls().intervalMinutes, Number(data.split(':')[1]));
+    assert.equal(app.calls[0].method, 'answerCallbackQuery');
+    assert.equal(app.calls[1].method, 'editMessageText');
+  }
+});
+
+test('intervals that are not offered are rejected', async () => {
   const app = fixture();
-  await handleUpdate({ update_id: 1, callback_query: { id: 'query', from: { id: 123 }, message: { chat: { id: 123 }, message_id: 99 }, data: 'interval:60' } }, app.services);
-  assert.equal(app.controls().intervalMinutes, 60);
-  assert.equal(app.calls[0].method, 'answerCallbackQuery');
-  assert.equal(app.calls[1].method, 'editMessageText');
+  await handleUpdate(message(1, 'interval:1'), app.services);
+  assert.equal(app.controls().intervalMinutes, defaultControls.intervalMinutes);
 });
 
 test('Telegram delivery failures can be retried without losing the control response', async () => {

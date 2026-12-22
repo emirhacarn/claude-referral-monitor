@@ -1,4 +1,4 @@
-import { renderScreen, passKeyboard } from './bot-ui.mjs';
+import { renderScreen, passKeyboard, INTERVALS } from './bot-ui.mjs';
 import { readControls, updateControls, readSnapshot } from './bot-storage.mjs';
 import { telegramApi, sendTelegram } from './telegram.mjs';
 
@@ -43,7 +43,7 @@ export async function handleUpdate(update, services = {}) {
     controls = await changeControls(current => ({ ...current, paused: action === 'pause' }));
     screen = 'menu';
     notice = action === 'pause' ? '⏸ Searches and new alerts are paused.\n\n' : '▶️ Monitoring resumed. Your next scheduled check will run automatically.\n\n';
-  } else if (/^interval:(30|60|120)$/.test(action)) {
+  } else if (INTERVALS.some(value => action === `interval:${value}`)) {
     controls = await changeControls(current => ({ ...current, intervalMinutes: Number(action.split(':')[1]) }));
     screen = 'settings';
     notice = '✓ Check interval updated.\n\n';
