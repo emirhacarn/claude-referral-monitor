@@ -33,3 +33,5 @@ GitHub schedules can be delayed or skipped during high load; in December 2026 th
 ## Development
 
 Use Node.js 22 or newer. Run `npm ci`, then `npm test`. Use `node monitor.mjs --dry-run` to scan without sending messages or updating state. For delivery, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in the environment. Never commit credentials.
+
+Vercel does not deploy on push, because the monitor commits its state every few minutes and that used up the daily deployment limit. After changing the bot (`api/`, `bot-*.mjs`, `telegram.mjs`), deploy it by hand with `npx vercel --prod`.
