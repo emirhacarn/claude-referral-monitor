@@ -167,7 +167,7 @@
     "092fbce84c1f40e6a9fe0f74042f9f09b3ea5976d77226ce153f7df32896a884": "2026-12-22T20:35:42.785Z",
     "05d5358d21722153c0309f622f39ab7610a7c399e2ea11cd03806dd11c7c1ecc": "2026-12-22T20:35:42.785Z"
   },
-  "lastCheckDay": "2026-12-22",
+  "lastCheckDay": "2026-12-23",
   "sources": {
     "available": [
       "NodeLoc",
@@ -191,16 +191,13 @@
     "X public keyword search": "2026-12-23T00:10:28.441Z"
   },
   "searchCredits": {
-    "day": "2026-12-22",
-    "spent": 46,
-    "freeRemaining": 4889,
-    "resetsAt": "2027-01-01T00:00:00.000Z",
-    "dailyLimit": 493
+    "day": "2026-12-23",
+    "spent": 0
   },
   "xSearch": {
     "completedAt": "2026-12-22T20:35:24.002Z"
   },
-  "lastScanAt": "2026-12-22T23:55:24.984Z",
+  "lastScanAt": "2026-12-23T00:00:40.211Z",
   "keywordSearchAt": {
     "x": "2026-12-22T23:40:28.441Z",
     "reddit": "2026-12-22T23:55:24.984Z"
