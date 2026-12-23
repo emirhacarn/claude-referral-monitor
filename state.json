@@ -188,18 +188,21 @@
     "Reddit comments": "2026-12-23T00:25:24.984Z",
     "Reddit public keyword search": "2026-12-23T00:25:24.984Z",
     "Guest pass directory": "2026-12-23T00:25:24.984Z",
-    "X public keyword search": "2026-12-23T00:10:28.441Z"
+    "X public keyword search": "2026-12-23T00:45:23.594Z"
   },
   "searchCredits": {
     "day": "2026-12-23",
-    "spent": 0
+    "spent": 0,
+    "freeRemaining": 4889,
+    "resetsAt": "2027-01-01T00:00:00.000Z",
+    "dailyLimit": 543
   },
   "xSearch": {
     "completedAt": "2026-12-22T20:35:24.002Z"
   },
-  "lastScanAt": "2026-12-23T00:10:26.348Z",
+  "lastScanAt": "2026-12-23T00:15:23.594Z",
   "keywordSearchAt": {
-    "x": "2026-12-22T23:40:28.441Z",
+    "x": "2026-12-23T00:15:23.594Z",
     "reddit": "2026-12-22T23:55:24.984Z"
   },
   "snapshotAt": "2026-12-23T00:05:38.112Z"
