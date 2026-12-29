@@ -185,10 +185,10 @@
   },
   "sourceBackoff": {
     "Linux.do": "2026-12-29T16:23:31.806Z",
-    "Reddit posts": "2026-12-29T10:53:31.806Z",
-    "Reddit comments": "2026-12-29T10:53:31.806Z",
+    "Reddit posts": "2026-12-29T11:52:03.676Z",
+    "Reddit comments": "2026-12-29T11:52:03.676Z",
     "Reddit public keyword search": "2026-12-23T17:10:47.472Z",
-    "Guest pass directory": "2026-12-29T10:53:31.806Z",
+    "Guest pass directory": "2026-12-29T11:52:03.676Z",
     "X public keyword search": "2026-12-23T17:10:47.472Z"
   },
   "searchCredits": {
@@ -198,10 +198,10 @@
   "xSearch": {
     "completedAt": "2026-12-23T10:50:26.902Z"
   },
-  "lastScanAt": "2026-12-29T10:23:31.806Z",
+  "lastScanAt": "2026-12-29T11:22:03.676Z",
   "keywordSearchAt": {
-    "x": "2026-12-29T10:23:31.806Z",
-    "reddit": "2026-12-29T10:23:31.806Z"
+    "x": "2026-12-29T11:22:03.676Z",
+    "reddit": "2026-12-29T11:22:03.676Z"
   },
   "snapshotAt": "2026-12-23T16:25:21.185Z"
 }
